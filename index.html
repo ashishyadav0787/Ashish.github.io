@@ -1,44 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .container {
-            text-align: center;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        p {
-            color: #666;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ashish – Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #141414;
+    --bg3: #1c1c1c;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #888884;
+    --accent: #7f77dd;
+    --accent-light: #aeaaec;
+    --accent-dim: rgba(127,119,221,0.12);
+    --teal: #1d9e75;
+    --teal-dim: rgba(29,158,117,0.12);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-light); text-decoration: none; }
+  a:hover { color: #fff; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--accent-light); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { max-width: 780px; margin: 0 auto; padding: 5rem 1.5rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 7rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 600; letter-spacing: -0.02em;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .hero-name span { color: var(--accent-light); }
+  .hero-tagline {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 480px; margin-bottom: 2.5rem; line-height: 1.6;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); color: #0d0d0d; }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border2); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-light); }
+
+  .hero-meta {
+    margin-top: 4rem; padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .meta-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); }
+  .meta-value { font-size: 14px; font-weight: 500; }
+
+  /* SECTION HEADINGS */
+  .section-label {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em;
+    margin-bottom: 2.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag {
+    font-family: var(--mono); font-size: 12px;
+    padding: 6px 14px; border-radius: 4px;
+    background: var(--bg3); border: 0.5px solid var(--border2);
+    color: var(--text); white-space: nowrap;
+  }
+  .skill-tag.accent { border-color: var(--accent); color: var(--accent-light); background: var(--accent-dim); }
+  .skill-tag.teal { border-color: var(--teal); color: #5dcaa5; background: var(--teal-dim); }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .project-name { font-size: 1rem; font-weight: 600; }
+  .project-link {
+    font-size: 12px; color: var(--muted); white-space: nowrap;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .project-link:hover { color: var(--accent-light); }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-tag {
+    font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 3px;
+    background: var(--bg3); color: var(--muted);
+    border: 0.5px solid var(--border);
+  }
+  .project-highlight {
+    border-color: rgba(127,119,221,0.3);
+  }
+  .project-highlight .project-name { color: var(--accent-light); }
+
+  /* EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 2rem; }
+  .exp-item { display: grid; grid-template-columns: 120px 1fr; gap: 1.5rem; }
+  .exp-period { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; }
+  .exp-role { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .exp-company { font-size: 13px; color: var(--accent-light); margin-bottom: 0.5rem; }
+  .exp-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { border-top: 0.5px solid var(--border); }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .contact-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.25rem;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); }
+  .contact-type { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
+  .contact-value { font-size: 14px; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--muted);
+    border-top: 0.5px solid var(--border);
+    font-family: var(--mono);
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    .exp-period { padding-top: 0; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to Ashish's Page</h1>
-        <p>This is a simple landing page hosted on GitHub Pages.</p>
+
+<nav>
+  <span class="nav-logo">aashish.dev</span>
+  <div class="nav-links">
+    <a href="#About">About</a>
+    <a href="#Projects">Projects</a>
+    <a href="#Experience">Experience</a>
+    <a href="#Contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Backend Engineer · AI Systems</p>
+  <h1 class="hero-name">Hi, I'm <span>Ashish</span>.<br/>build backend systems<br/>that actually scale.</h1>
+  <p class="hero-tagline">Final-year CSE student at DTU. I design APIs, agentic AI pipelines, and distributed systems — with a bias for clean architecture and fast execution.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projects">View my work</a>
+    <a class="btn btn-secondary" href="mailto:ashishkumar33713@gmail.com">Get in touch</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">University</span>
+      <span class="meta-value">Delhi Technological University</span>
     </div>
+    <div class="meta-item">
+      <span class="meta-label">Degree</span>
+      <span class="meta-value">B.Tech CSE · 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">DSA</span>
+      <span class="meta-value">400+ problems · C++</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">CGPA</span>
+      <span class="meta-value">7.52</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="about">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">What I work with</h2>
+  <div class="skills-grid">
+    <span class="skill-tag accent">Java</span>
+    <span class="skill-tag accent">Spring Boot</span>
+    <span class="skill-tag accent">Python</span>
+    <span class="skill-tag accent">FastAPI</span>
+    <span class="skill-tag teal">LangGraph</span>
+    <span class="skill-tag teal">LLM Integration</span>
+    <span class="skill-tag teal">Gemini API</span>
+    <span class="skill-tag teal">Agentic AI</span>
+    <span class="skill-tag">PostgreSQL</span>
+    <span class="skill-tag">MongoDB</span>
+    <span class="skill-tag">Redis</span>
+    <span class="skill-tag">REST APIs</span>
+    <span class="skill-tag">Docker</span>
+    <span class="skill-tag">Git</span>
+    <span class="skill-tag">C++</span>
+    <span class="skill-tag">Node.js</span>
+    <span class="skill-tag">Express.js</span>
+    <span class="skill-tag">React.js</span>
+    <span class="skill-tag">SQL</span>
+    <span class="skill-tag">Docker</span>
+    <span class="skill-tag">HTML</span>
+    <span class="skill-tag">CSS</span>
+    <span class="skill-tag">Javascript</span>
+    <span class="skill-tag">pdfplumber</span>
+    <span class="skill-tag">AWS</span>
+    <span class="skill-tag">OOP</span>
+    <span class="skill-tag">Operating Systems</span>
+    <span class="skill-tag">CI/CD Pipeline</span>
+    <span class="skill-tag">pgvector</span>
+    <span class="skill-tag">Postman</span>
+    <span class="skill-tag">Linux</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Things I've built</h2>
+  <div class="projects-list">
+
+    <div class="project-card project-highlight">
+      <div class="project-header">
+        <span class="project-name">LogiExtract</span>
+        <a class="project-link" href="https://github.com/ashishyadav0787/logiextract" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">LLM-powered agentic document extraction pipeline. Extracts structured fields from Bills of Lading, Invoices, and Purchase Orders using a multi-agent architecture. Achieves high accuracy across complex, multi-page logistics documents.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">LangGraph</span>
+        <span class="project-tag">Gemini 2.0</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-name">UPI Payment Gateway Simulator</span>
+        <a class="project-link" href="https://github.com/ashishyadav0787/upi-payment-gateway" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">Production-grade payment gateway simulation built on Spring Boot. Simulates real-time UPI payment flows with idempotency, transaction state management, and Redis-based caching for high-throughput scenarios.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">Redis</span>
+        <span class="project-tag">MongoDB</span>
+        <span class="project-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-name">Banking Management System</span>
+        <a class="project-link" href="https://github.com/ashishyadav0787/Banking-Management-system" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">A full-featured banking management system supporting account creation, deposits, withdrawals, transfers, and transaction history. Designed with clean separation of business logic and data layers.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Backend</span>
+        <span class="project-tag">CRUD</span>
+        <span class="project-tag">Finance</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-name">Trading Bot</span>
+        <a class="project-link" href="https://github.com/ashishyadav0787/tradingbot" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">Algorithmic trading bot that automates buy/sell decisions based on technical indicators and market signals. Built for backtesting and live strategy evaluation.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Algorithmic Trading</span>
+        <span class="project-tag">Backtesting</span>
+        <span class="project-tag">Finance</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-name">Pizza Delivery App</span>
+        <a class="project-link" href="https://github.com/ashishyadav0787/pizza_delivery" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">End-to-end pizza delivery web application with order placement, real-time status tracking, and menu management. Built with a JavaScript frontend and RESTful backend integration.</p>
+      <div class="project-tags">
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">REST APIs</span>
+        <span class="project-tag">Web App</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've worked</h2>
+  <div class="experience-list">
+
+    <div class="exp-item">
+      <span class="exp-period">2025</span>
+      <div>
+        <p class="exp-role">Data Analyst Intern</p>
+        <p class="exp-company">National Informatics Centre (NIC)</p>
+        <p class="exp-desc">Optimized PostgreSQL queries for government-scale databases, achieving ~40% reduction in query execution time. Worked on data pipeline improvements and reporting infrastructure.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <span class="exp-period">2025(Summer)</span>
+      <div>
+        <p class="exp-role">SDE Intern</p>
+        <p class="exp-company">Sarv Tracking Solution</p>
+        <p class="exp-desc">Built and maintained GPS backend APIs for real-time vehicle tracking. Developed RESTful services handling live location data, geofencing logic, and alert systems.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's connect</h2>
+  <p style="color: var(--muted); font-size: 14px; max-width: 420px;">Open to SDE-1 backend roles, contract work, and interesting problems. Reach out anytime.</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:ashishkumar33713@gmail.com">
+      <span class="contact-type">Email</span>
+      <span class="contact-value">ashishkumar33713@gmail.com</span>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/ashish-yadav-ba22871b8/" target="_blank">
+      <span class="contact-type">LinkedIn</span>
+      <span class="contact-value">linkedin.com/in/ashish-yadav-ba22871b8</span>
+    </a>
+    <a class="contact-card" href="https://github.com/ashishyadav0787" target="_blank">
+      <span class="contact-type">GitHub</span>
+      <span class="contact-value">github.com/ashishyadav0787</span>
+    </a>
+    <a class="contact-card" href="https://drive.google.com/file/d/1ktpKy-RYLd58hx5JRvNbLRp0X2Oa6D2j/view?usp=drive_link" target="_blank">
+      <span class="contact-type">Resume</span>
+      <span class="contact-value">Download PDF ↓</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  built by aashish · dtu cse 2026
+</footer>
+
 </body>
 </html>
